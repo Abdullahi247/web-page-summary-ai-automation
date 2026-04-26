@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui;
+  --font-display: var(--font-display), "Space Grotesk", sans-serif;
+
+  --color-primary: #00D1FF;
+  --color-secondary: #CF5CFF;
+  --color-accent: #74009F;
+  --color-surface: #131314;
+  --color-on-surface: #e5e2e3;
+  --color-background: #050505;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-on-surface;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/[0.04] backdrop-blur-2xl border border-white/10;
+  }
+
+  .nano-border {
+    @apply border border-white/5 bg-gradient-to-br from-white/5 to-transparent;
+  }
+
+  .glow-cyan {
+    @apply shadow-[0_0_15px_rgba(0,209,255,0.2)] border-primary/50;
+  }
+
+  .glow-text-cyan {
+    @apply drop-shadow-[0_0_10px_rgba(0,209,255,0.5)];
+  }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite linear;
+}
